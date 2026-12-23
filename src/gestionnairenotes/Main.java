@@ -23,6 +23,8 @@ public class Main {
                 afficherNotes();
             } else if (choix.equals("3")) {
                 afficherMoyenne();
+            } else if (choix.equals("4")) {
+                afficherMeilleureEtPire();
             } else {
                 System.out.println("Choix inconnu, recommencez.");
             }
@@ -35,6 +37,7 @@ public class Main {
         System.out.println("1 - Ajouter une note");
         System.out.println("2 - Afficher les notes");
         System.out.println("3 - Calculer la moyenne");
+        System.out.println("4 - Meilleure et moins bonne note");
         System.out.println("0 - Quitter");
         System.out.print("Votre choix : ");
     }
@@ -95,5 +98,25 @@ public class Main {
         }
         // %.2f affiche le nombre avec 2 chiffres après la virgule
         System.out.println(String.format("Moyenne : %.2f/20", calculerMoyenne()));
+    }
+
+    static void afficherMeilleureEtPire() {
+        if (notes.isEmpty()) {
+            System.out.println("Aucune note enregistrée.");
+            return;
+        }
+        // On part de la première note, puis on compare avec toutes les autres
+        Note meilleure = notes.get(0);
+        Note pire = notes.get(0);
+        for (Note note : notes) {
+            if (note.getValeur() > meilleure.getValeur()) {
+                meilleure = note;
+            }
+            if (note.getValeur() < pire.getValeur()) {
+                pire = note;
+            }
+        }
+        System.out.println("Meilleure note : " + meilleure);
+        System.out.println("Moins bonne note : " + pire);
     }
 }
