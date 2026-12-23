@@ -43,12 +43,28 @@ public class Main {
     static void ajouterNote() {
         System.out.print("Matière : ");
         String matiere = clavier.nextLine();
-        System.out.print("Note sur 20 : ");
-        double valeur = Double.parseDouble(clavier.nextLine());
-        System.out.print("Coefficient : ");
-        double coefficient = Double.parseDouble(clavier.nextLine());
+        double valeur = lireNombre("Note sur 20 : ", 0, 20);
+        double coefficient = lireNombre("Coefficient (de 0.5 à 20) : ", 0.5, 20);
         notes.add(new Note(matiere, valeur, coefficient));
         System.out.println("Note ajoutée.");
+    }
+
+    // Redemande un nombre tant que la saisie n'est pas correcte
+    static double lireNombre(String question, double min, double max) {
+        while (true) {
+            System.out.print(question);
+            // On accepte la virgule : 12,5 devient 12.5
+            String saisie = clavier.nextLine().replace(",", ".");
+            try {
+                double nombre = Double.parseDouble(saisie);
+                if (nombre >= min && nombre <= max) {
+                    return nombre;
+                }
+                System.out.println("Le nombre doit être entre " + min + " et " + max + ".");
+            } catch (NumberFormatException e) {
+                System.out.println("Ce n'est pas un nombre.");
+            }
+        }
     }
 
     static void afficherNotes() {
