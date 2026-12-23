@@ -21,6 +21,8 @@ public class Main {
                 ajouterNote();
             } else if (choix.equals("2")) {
                 afficherNotes();
+            } else if (choix.equals("3")) {
+                afficherMoyenne();
             } else {
                 System.out.println("Choix inconnu, recommencez.");
             }
@@ -32,6 +34,7 @@ public class Main {
         System.out.println("=== GESTIONNAIRE DE NOTES ===");
         System.out.println("1 - Ajouter une note");
         System.out.println("2 - Afficher les notes");
+        System.out.println("3 - Calculer la moyenne");
         System.out.println("0 - Quitter");
         System.out.print("Votre choix : ");
     }
@@ -56,5 +59,25 @@ public class Main {
         for (Note note : notes) {
             System.out.println(note);
         }
+    }
+
+    // Moyenne = somme des (note x coefficient) / somme des coefficients
+    static double calculerMoyenne() {
+        double total = 0;
+        double totalCoefficients = 0;
+        for (Note note : notes) {
+            total = total + note.getValeur() * note.getCoefficient();
+            totalCoefficients = totalCoefficients + note.getCoefficient();
+        }
+        return total / totalCoefficients;
+    }
+
+    static void afficherMoyenne() {
+        if (notes.isEmpty()) {
+            System.out.println("Aucune note enregistrée.");
+            return;
+        }
+        // %.2f affiche le nombre avec 2 chiffres après la virgule
+        System.out.println(String.format("Moyenne : %.2f/20", calculerMoyenne()));
     }
 }
