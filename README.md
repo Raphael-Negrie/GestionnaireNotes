@@ -13,6 +13,7 @@ et suivre un projet informatique ».
 ## Fonctionnalités réalisées
 
 - Menu dans la console
+- Ajout d'une note (matière, note sur 20, coefficient)
 
 ## Technologies utilisées
 
