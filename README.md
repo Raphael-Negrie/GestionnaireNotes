@@ -1,0 +1,21 @@
+# Gestionnaire de notes
+
+## Contexte
+
+Projet individuel réalisé en Java pour le TP « Utiliser GitHub pour gérer
+et suivre un projet informatique ».
+
+## Objectifs
+
+- Créer un petit programme pour enregistrer ses notes et calculer sa moyenne.
+- Utiliser Git et GitHub pour suivre chaque étape du développement.
+
+## Fonctionnalités réalisées
+
+- Menu dans la console
+
+## Technologies utilisées
+
+- Java (JDK 26)
+- Apache NetBeans 31 (projet Java with Ant)
+- Git et GitHub
