@@ -19,6 +19,8 @@ public class Main {
                 System.out.println("Au revoir !");
             } else if (choix.equals("1")) {
                 ajouterNote();
+            } else if (choix.equals("2")) {
+                afficherNotes();
             } else {
                 System.out.println("Choix inconnu, recommencez.");
             }
@@ -29,6 +31,7 @@ public class Main {
         System.out.println();
         System.out.println("=== GESTIONNAIRE DE NOTES ===");
         System.out.println("1 - Ajouter une note");
+        System.out.println("2 - Afficher les notes");
         System.out.println("0 - Quitter");
         System.out.print("Votre choix : ");
     }
@@ -43,5 +46,15 @@ public class Main {
         double coefficient = Double.parseDouble(clavier.nextLine());
         notes.add(new Note(matiere, valeur, coefficient));
         System.out.println("Note ajoutée.");
+    }
+
+    static void afficherNotes() {
+        if (notes.isEmpty()) {
+            System.out.println("Aucune note enregistrée.");
+            return;
+        }
+        for (Note note : notes) {
+            System.out.println(note);
+        }
     }
 }

@@ -14,6 +14,7 @@ et suivre un projet informatique ».
 
 - Menu dans la console
 - Ajout d'une note (matière, note sur 20, coefficient)
+- Affichage de toutes les notes
 
 ## Technologies utilisées
 
